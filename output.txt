@@ -1,0 +1,14 @@
+Core constant [6.718700022023244107285 +/- 3.61e-22] offset [-0.064008192974552493026 +/- 7.3e-24]
+Swing solutions, Wronskian, removed forcing and both Gaussian test equations passed.
+16 independent damped Weber comparisons agree within 1e-11.
+h = 40 /1000, signed projection in (9, 12)
+h = 45 /1000, signed projection in (-37, -34)
+h = 60 /1000, signed projection in (45, 48)
+h = 90 /1000, signed projection in (-25, -22)
+h = 120 /1000, signed projection in (6, 9)
+28 altered records rejected
+Backward shots 40 10.589718 10.589857
+Backward shots 45 -35.365100 -35.364939
+Backward shots 60 46.801523 46.801449
+Backward shots 90 -23.672403 -23.672674
+Backward shots 120 7.207187 7.207808

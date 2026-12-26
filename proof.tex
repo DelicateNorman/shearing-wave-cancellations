@@ -1,0 +1,436 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Wave cancellation near the Toomre threshold},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}ASTROPHYSICAL FLUIDS \quad / \quad SHEARING SHEET}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\La}{\Lambda}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ct}{C_{\rm c}}
+\newcommand{\op}{\operatorname{op}}
+{\Huge\bfseries\color{ink}Wave cancellation near\\[2pt] the Toomre threshold\par}
+\medskip
+{\large Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST)}
+\par Equal contributions. Research note for review, 26 December 2026.
+
+\subt{When does a swinging vortex leave no spiral density wave?}
+In a self-gravitating Keplerian gas sheet an initially leading vortical perturbation swings around to become trailing. Its outgoing waves can interfere destructively. Count the distinct positive azimuthal wavenumbers with \emph{exactly zero} outgoing wave when there is no incident wave and the potential vorticity amplitude is one. Denote this count by $N(Q)$ for Toomre parameter $Q>1$.
+
+Set $\delta=1-Q^{-2}$ and $L=\log(1/\delta)$. Does the count over the \emph{entire} wavenumber axis obey
+\[
+ \boxed{\displaystyle
+ \lim_{Q\downarrow1}\left[\delta N(Q)-\frac{3L+2\log L}{2\pi^2}\right]
+ =\frac2{\pi^2}\log\frac{2\sqrt6}{\ct}\ ?}
+\]
+Here $\ct=4c[K_1(c)+2K_0(c)]$ with $c=2/3$ and modified Bessel functions $K_j$. We propose the corresponding lower bound for the lower limit and a sharp location of the smallest cancellation wavenumber. A matching count from above remains to be proved or refuted.
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{cavities.png}
+\end{center}
+The signed projection used here has the same zeros as the emitted wave amplitude. Five certified signs force four cancellations at $Q=1.01$. Connecting curves are numerical guides.
+
+\page{1 \quad The shearing harmonic}
+Use a razor-thin, isothermal, inviscid gas sheet with uniform unperturbed surface density $\Sigma_0$. Time is in inverse epicyclic frequencies $\kappa^{-1}$ and wavenumber in units of $\kappa/c_s$ with sound speed $c_s$. Set
+\[
+ Q=\frac{\kappa c_s}{\pi G\Sigma_0},\qquad a=1/Q,\qquad
+ c=2/3,\qquad b=K_y>0,\qquad h=\tfrac32 b .
+\]
+In a Keplerian sheet the rotation frequency is $\kappa$. Center time $t$ at radial wavenumber zero so $K_x=ht$. Write
+\[
+ K=h\sqrt{t^2+c^2},\qquad R=b^2/K^2,\qquad
+ P=1+K^2-2aK+\tfrac{27}4R^2-6R .
+\]
+For unit conserved potential vorticity amplitude use the real equation
+\[
+ y''+P y=f,\qquad f=\frac{2-3R}{K}. \tag{1}
+\]
+This is [1], Eqs.~(12), (14)--(15) with $\hat\Omega_0=1$, $\hat A=-3/4$, $\hat I=1$ and $y=-Q\hat\phi/2$ for the dimensionless gravitational potential amplitude $\hat\phi$. The local coefficient $P$ need not stay positive. The wave conditions below concern the far ends, where it does.
+
+\subt{Exact cancellation}
+At an end $t\to\pm\infty$ say that a solution is wave-free if
+\[
+                  y=o(|t|^{-1/2}),\qquad y'=o(|t|^{1/2}) .
+\]
+Impose this at the negative end. Call $b$ a cancellation if the same holds at the positive end. Count distinct $b>0$ once each, with $N(Q)=+\infty$ for an infinite set. This formulation concerns the linear infinite-time model, with no box quantization, damping, finite-time cutoff or tolerance for a small surviving wave. The question is the limit on the first page. Equivalently one can count $h$.
+
+\page{2 \quad Partial results and the signed test}
+Take $H$ to be the even homogeneous solution with $H(0)=2$ and $H'(0)=0$. Define
+\[
+                 \A(h,a)=\int_0^\infty f(t)H(t)\dd t .
+\]
+This real projection is continuous for positive $h$ and $0<a\le1$. Its zeros give precisely the required cancellations.
+
+Indeed the homogeneous equation at either end has a basis asymptotic in value and scaled derivative to
+\[
+ P^{-1/4}\exp\left(\pm\ii\int^t\sqrt P\,\dd t\right),
+ \quad
+ \pm\ii P^{1/4}\exp\left(\pm\ii\int^t\sqrt P\,\dd t\right).
+\]
+Here errors are $o(P^{-1/4})$ and $o(P^{1/4})$ respectively. Section 3 gives the estimate, uniform on compact parameter sets. The forcing times either homogeneous solution is absolutely integrable on the tails, being $O(|t|^{-3/2})$. Variation of constants with zero coefficients at $-\infty$ gives the unique initial wave-free solution. Its two final coefficients vanish precisely when both full-line integrals of $f$ against an even and an odd homogeneous basis vanish. The odd test vanishes identically. The even integral is $2\A$.
+
+\subt{Results proposed for review}
+Let
+\[
+ \La=\frac{3L+2\log L}{\pi}+\frac4\pi\log\frac{2\sqrt6}{\ct}.
+\]
+We show as $Q\downarrow1$ that a smallest cancellation $b_{\min}$ exists and
+\[
+ \frac{2\delta}{3 b_{\min}}=\La+o(1),\qquad
+ \liminf_{Q\downarrow1}\left(\delta N(Q)-\frac{\La}{2\pi}\right)\ge0 .
+\]
+In particular small $b$ at fixed $Q$ near one behaves differently from taking $Q$ down to one at a suitable rate with $b$. We also certify $N(1.01)\ge4$ without using an asymptotic error estimate at this finite parameter.
+\page{3 \quad An oscillation estimate}
+We give details of the estimates used in passing to the limit. For $U$ satisfying
+\[
+ \epsilon^2 U''+p U=0,\qquad p>0,
+\]
+set $\xi'=\sqrt p/\epsilon$ and $W=p^{1/4}U$. Direct differentiation gives
+\[
+ W_{\xi\xi}+W=-\epsilon^2\frac{(p^{-1/4})''}{p^{3/4}}W.
+\]
+Thus the total absolute perturbation in the $\xi$ variable is at most
+\[
+ C\epsilon\int\left(\frac{|p''|}{p^{3/2}}+
+                   \frac{|p'|^2}{p^{5/2}}\right)\dd x . \tag{2}
+\]
+Here $x$ denotes the independent variable and primes are $x$ derivatives. After removing free rotation of $(W,W_\xi)$, Gronwall bounds the transfer norm by the exponential of (2) and the change from identity by that exponential minus one. To return to the weighted pair use
+\[
+ W_\xi=p^{-1/4}\epsilon U'+\frac{\epsilon p'}{4p^{3/2}}W.
+\]
+On an infinite tail with finite integral the rotated transfer tends to an invertible matrix, by the integral equation and determinant one. In particular the sine and cosine asymptotic data may be prescribed at infinity. For Section 2 use $\epsilon=1$ and $P\asymp t^2$ at either end with derivatives of orders one and two bounded by $O(|t|)$ and $O(1)$.
+
+\subt{Scales near the threshold}
+For the rest of the analytic estimates let $h\to0$ and take $9/10\le a\le1$. Put
+\[
+ x=ht,\quad \delta=1-a^2,\quad p=(x-a)^2+\delta,\quad
+ \lambda=\delta/h,\quad m=\sqrt{h+\delta}.
+\]
+Only the nonnegative half of time is needed. The letter $P$ always refers to the full coefficient, evaluated at $t=x/h$ when using $x$. The variable $x$ is the instantaneous radial wavenumber.
+
+\page{4 \quad Removing the singular forcing}
+The factor $1/K$ in the source is large during the swing. Its leading part is an exact derivative contribution:
+\[
+ \left(\partial_t^2+P\right)\frac2K=f+2K-4a .
+\]
+Indeed $(K^{-1})''/K^{-1}=(2t^2-c^2)/(t^2+c^2)^2$. Let $\chi(x)$ be smooth, one up to $x=2$ and zero from $x=3$ onward. Subtract $(\partial_t^2+P)(2\chi/K)$ from $f$ to obtain $g_h(x)$. The projection is unchanged by integration by parts, since $H$ and $2\chi/K$ have zero derivative at zero. Hence
+\[
+ \A=\int_0^\infty g_h(ht) H(t)\dd t,\qquad
+ g_h(x)=4a-2\sqrt{x^2+c^2h^2}\quad (0\le x\le2).
+\]
+For $x\ge3$ it equals $f$. On compact subsets away from zero it and its first two derivatives are uniformly bounded. On $x\ge3$ the derivatives of order $j=0,1,2$ are $O(x^{-1-j})$.
+
+\subt{Splitting the integral}
+Use another smooth function $\chi_0$, equal to one up to $x=d=1/4$ and zero from $2d$ onward. The part with $\chi_0g_h$ has a finite nonzero limit. For the remaining weight
+\[
+                    B(x)=(1-\chi_0(x))g_h(x)
+\]
+the important region is $x$ near $a$. On that region $B$ is the affine function $2a-2(x-a)$ up to $O(h^2)$. We will need an \emph{absolute} error tending to zero after projection, even when this second contribution is large. A relative estimate alone would give no control at the first possible cancellations.
+
+\page{5 \quad Propagation out of the swing}
+At fixed $t$ the homogeneous equation tends to the one with coefficient
+\[
+ P_0=1+\tfrac{27}4R^2-6R,\qquad R=\frac{c^2}{t^2+c^2}.
+\]
+The even and odd solutions
+\[
+ H_0(t)=\frac{t\sin t+2c\cos t}{\sqrt{t^2+c^2}},\qquad
+ J_0(t)=\frac{t\cos t-2c\sin t}{\sqrt{t^2+c^2}}
+\]
+are verified by substitution and have Wronskian $-1$. They and their derivatives are bounded. Since $P-P_0=O(h(1+t)+h^2(1+t^2))$, variation in this basis gives $(H,H')=(H_0,H_0')+o(1)$ uniformly up to $t_0=h^{-1/3}$. Indeed the integral of the perturbation there is $O(h^{1/3})$.
+
+On $[t_0,2d/h]$ the coefficient is uniformly positive. Its first two $t$ derivatives satisfy
+\[
+                 P'=O(h+t^{-3}),\qquad P''=O(h^2+t^{-4}).
+\]
+Thus (2) gives an $o(1)$ transfer error and uniform bounds for $H,H'$. Moreover
+\[
+ |P-p|\le C(t^{-2}+h/t+h^2)
+\]
+on this interval, so replacing $\sqrt P$ by $\sqrt p$ in the integrated phase costs $o(1)$. The phase $\int_0^{t_0}\sqrt{p(ht)}\dd t$ differs from $t_0$ by $O(ht_0^2)=o(1)$. Since the limiting even solution is asymptotic to $\sin t$ with derivative $\cos t$, we get at $x=d$,
+\[
+ \left(p^{1/4} H(d/h),\,p^{-1/4}H'(d/h)\right)
+ =(\sin\Phi_d,\cos\Phi_d)+o(1),
+ \qquad \Phi_d=\frac1h\int_0^d\sqrt p\,\dd x . \tag{3}
+\]
+Here $H'$ is still the time derivative. In particular the swing fixes the incident phase on the positive side.
+\page{6 \quad The nonoscillatory contribution}
+We claim, uniformly in $a$ in the stated range,
+\[
+              \int_0^\infty (\chi_0 g_h)(ht) H(t)\dd t=a\ct+o(1).
+\]
+To prove it first fix a large $T$. On $[T,2d/h]$ the same positive lower bound for $P$ holds and $(H,H')$ are uniformly bounded by Section 5. Write $U=(\chi_0g_h)(ht)/P$. Then
+\[
+ |U'|\le C(h+t^{-3}),\qquad
+ \int_T^{2d/h}|U''|\dd t\le C(h+T^{-3}).
+\]
+Indeed the second derivative of $K$ is $hc^2/(t^2+c^2)^{3/2}$ and the coefficient estimates of Section 5 hold down to fixed large $T$. Two integrations by parts using $PH=-H''$ express the integral above $T$ as
+\[
+ U(T)H'(T)-U'(T)H(T)-\int_T^{2d/h}U''H\,\dd t.
+\]
+Take $h\to0$ for fixed $T$ and then $T\to\infty$. Since $P_0(T)=1+O(T^{-2})$, it remains to compute
+\[
+ 4a\lim_{T\to\infty}\left[\int_0^T H_0(t)\dd t+H_0'(T)\right].
+\]
+
+\subt{The constant}
+Integrate the term with $\sin t$ by parts. The boundary cosine cancels the limiting derivative term up to $O(T^{-1})$. What remains inside the brackets is
+\[
+ \int_0^\infty\left(\frac{c^2}{(t^2+c^2)^{3/2}}
+             +\frac{2c}{\sqrt{t^2+c^2}}\right)\cos t\,\dd t
+ = cK_1(c)+2cK_0(c).
+\]
+For instance the cosine transform of $(t^2+c^2)^{-1/2}$ at frequency one is $\tfrac12\int_0^\infty s^{-1}\exp(-c^2s-1/(4s))\dd s=K_0(c)$ by Gaussian integration. This follows by first damping with $\exp(-\epsilon t^2)$, then taking the limit by Dirichlet's test on the cosine side and dominated convergence on the Gaussian side. Apply $-c\partial_c$ for the first term. Both integrals in the resulting positive Gaussian representation are strictly positive.
+
+\page{7 \quad Controlling the quadratic comparison}
+Let $U(x)=H(x/h)$ and compare the exact equation with
+\[
+              h^2 Y''+pY=0,\qquad p=(x-a)^2+\delta . \tag{4}
+\]
+In this and the next two sections primes act on $x$. Set $r=x-a$ and $w=m+|r|$. Use two solutions $Y_1,Y_2$ with initial data $(Y,hY')=(m^{-1/2},0)$ and $(0,m^{1/2})$ respectively at $x=a$. Their scaled Wronskian is one. For either solution, on the entire real line,
+\[
+                 |Y|\le Cw^{-1/2},\qquad |hY'|\le Cw^{1/2}. \tag{5}
+\]
+If $\delta\ge h$ use (2) with $\epsilon=h$, whose integral is $O(h/\delta)$ by scaling $r$ by $\sqrt\delta$. Also $h|p'|/p^{3/2}\le C h/\delta$. If $\delta<h$, rescale by $r=\sqrt h\,z$ on $|z|\le2$. The rescaled coefficient $z^2+\lambda$ is bounded and the scaled initial data give (5) by bounded transfer. Outside, use (2) again, bounded by $Ch\int_{2\sqrt h}^\infty r^{-3}\dd r$. This proves (5) including $\delta=0$.
+
+\subt{Perturbation by the actual coefficient}
+For $x\ge d$, $|P-p|\le Ch^2$. Write $(U,hU')=\sum_{j=1}^2 C_j(x)(Y_j,hY_j')$. On $[d,4]$, (3) and the scaled Wronskian give bounded initial coefficients. Variation of constants gives
+\[
+          |C_j'|\le Ch w^{-1/2}|U|\le Ch w^{-1}\sum_k |C_k|.
+\]
+Integration costs $O(h\log(1/h))$ in the exponent. Thus $U$ satisfies (5) there too. For $x\ge4$ apply (2) directly to $P\asymp x^2$ with derivatives $O(x),O(1)$. Consequently (5) for $U$ and $|C_j'|\le Ch/w$ hold throughout $x\ge d$.
+
+\page{8 \quad Freezing the coefficients under the integral}
+Let $Y_*(x)=\sum C_j(a)Y_j(x)$ be the solution of (4) matching $U,hU'$ at $x=a$. We show
+\[
+ \frac1h\int_d^\infty B(x)\,[U(x)-Y_*(x)]\dd x=O(hm^{-3/2})=O(h^{1/4}). \tag{6}
+\]
+The projection can be large, so replacing $C_j(x)$ by $C_j(a)$ needs cancellation.
+
+For either basis solution $Y$ set
+\[
+ T_+(x)=\int_x^\infty BY\,\frac{\dd x'}h \quad (x\ge a),\qquad
+ T_-(x)=\int_d^x BY\,\frac{\dd x'}h \quad (x\le a).
+\]
+The integrands here are evaluated at $x'$. On their respective sides,
+\[
+                           |T_\pm(x)|\le Cw^{-3/2}. \tag{7}
+\]
+Indeed if $|r|\ge m$ then $p\ge r^2$. Integrate once using $Y=-h^2Y''/p$. The endpoint bound is $C|r|^{-3/2}$ by (5), with the far endpoint zero. The remaining integral is bounded by integrating $|(B/p)'hY'|\le C|r|^{-5/2}$ away from the center, using the bounds of Section 4. For $|r|\le m$ and $\delta\ge h$ the same argument uses $p\asymp w^2$ and $|p'|\le Cw$. For $|r|\le m$ and $\delta<h$, simply bound this last part of the integral by $Cm^{1/2}/h\le C'm^{-3/2}$ and use the previous estimate outside it.
+
+Integrate the coefficient differences against these primitives on each side. The endpoint terms vanish by construction and decay. The remaining error is at most
+\[
+                 Ch\int_d^\infty w^{-5/2}\dd x\le C'hm^{-3/2},
+\]
+proving (6). This absolute bound also holds when the quadratic coefficient has a double zero.
+\page{9 \quad The complete Weber integral}
+Extend $B$ by zero to the left of $d$. Replacing $B$ by $2a-2r$ over the full line in its integral against $Y_*/h$ costs $O(h)$. Indeed on $|r|\le1/8$ the difference is $O(h^2)$, and $\int_{|r|\le1/8}|Y_*|\dd r$ stays bounded by (5). Use a smooth cutoff equal to one on $|r|\le1/16$, supported on $|r|\le1/8$. For the remaining difference $D$ away from zero, integrate twice to obtain $-h\int (D/p)''Y_*$. The endpoint terms vanish since $D=O(1+|r|)$, $D'=O(1)$ and $hY_*'=O(|r|^{1/2})$ at infinity. The integral is uniformly bounded.
+
+Put $z=r/\sqrt h$. The even solution $E_\lambda$ of
+\[
+ E''+(z^2+\lambda)E=0,\qquad E(0)=1,\quad E'(0)=0
+\]
+satisfies
+\[
+                 \int_\R E_\lambda(z)\dd z=\sqrt{2\pi}\,\ee^{-\pi\lambda/4}. \tag{8}
+\]
+The integral converges on each tail by integration by parts as above. For a direct computation use $J(s)=\int_\R \ee^{-sz^2}E_\lambda(z)\dd z$, $s>0$. Integrating the equation twice by parts gives
+\[
+ (1+4s^2)J'=(\lambda-2s)J,\qquad
+ J(s)=\sqrt{2\pi}(1+4s^2)^{-1/4}
+       \exp\!\left[-\tfrac{\lambda}{2}\arctan(1/(2s))\right].
+\]
+The constant follows from $J(s)\sim\sqrt{\pi/s}$ at infinity. Convergence of the ordinary integral justifies taking $s\downarrow0$ by integration against the bounded tail primitive.
+
+The constant part of the weight samples just the even solution. The linear part samples an odd solution and must be retained.
+
+\page{10 \quad The odd moment and the incoming phase}
+For the odd solution $O_\lambda$ with $O(0)=0$, $O'(0)=1$, the integral of $zO_\lambda(z)$ over $\R$ equals the same value in (8). Indeed convergence on both tails follows from Section 9's integration by parts. Insert $z\ee^{-sz^2}$ instead of $\ee^{-sz^2}$ into the equation. The transform now satisfies $(1+4s^2)J'=(\lambda-6s)J$ with asymptotic $\sqrt\pi/(2s^{3/2})$. This changes the power of $1+4s^2$ to $-3/4$ but leaves the value at zero unchanged.
+
+In the scaled variable $z$ we have $Y_*=H(a/h)E_\lambda+H'(a/h)O_\lambda/\sqrt h$, where $H'$ denotes time derivative. Using both moments with $r=\sqrt h\,z$ and (6) gives
+\[
+ \boxed{\displaystyle \A(h,a)=a\ct+2\sqrt{2\pi/h}\,\ee^{-\pi\lambda/4}
+                [aH(a/h)-H'(a/h)]+o(1).} \tag{9}
+\]
+In particular for fixed $a<1$ in our range the second term tends to zero by (5). This proves positivity near the small-wavenumber end at fixed $Q$ close to one.
+
+\subt{An incoming solution of the comparison equation}
+To evaluate $H$ at the center put
+\[
+ S(a)=\int_0^a\sqrt{(x-a)^2+\delta}\dd x
+ =\frac12\left[a+\delta\log\frac{a+1}{\sqrt\delta}\right].
+\]
+Interpret the second term as zero at $\delta=0$. On $z\ge0$ let $Z_\lambda$ solve $Z''+(z^2+\lambda)Z=0$ and have asymptotic data
+\[
+ Z_\lambda\sim (z^2+\lambda)^{-1/4}\ee^{\ii\Theta(z)},\qquad
+ Z_\lambda'\sim\ii (z^2+\lambda)^{1/4}\ee^{\ii\Theta(z)},\qquad
+ \Theta(z)=\int_0^z\sqrt{v^2+\lambda}\dd v.
+\]
+These data exist by (2). The Wronskian gives $\operatorname{Im}(\overline{Z_\lambda}Z_\lambda')=1$ everywhere, so $Z_\lambda(0)\ne0$.
+
+\page{11 \quad Uniform phase matching}
+The data at zero depend continuously on $\lambda\ge0$ by the uniform tail estimate (2) on compact parameter sets and ordinary continuation from $z=1$. For large $\lambda$, (2) from zero to infinity costs $O(1/\lambda)$, giving
+\[
+ Z_\lambda(0)=\lambda^{-1/4}(1+O(1/\lambda)),\qquad
+ Z_\lambda'(0)=\lambda^{1/4}(\ii+O(1/\lambda)).
+\]
+Write $Z_\lambda(0)=R_\lambda\ee^{\ii\gamma_\lambda}$ with continuous phase tending to zero at infinity. Thus $R_\lambda\asymp(1+\lambda)^{-1/4}$ and $\gamma_\lambda$ is bounded.
+
+On $x\le a$ a comparison solution matching (3) to $o(1)$ is
+\[
+ Y_{\rm in}(x)=h^{-1/4}
+ \operatorname{Im}\left[\ee^{\ii S(a)/h}\overline{Z_\lambda((a-x)/\sqrt h)}\right].
+\]
+At $x=d$, (2) on the remaining $z$ tail costs $O(h)$ uniformly since the argument is at least $(9/10-d)/\sqrt h$. The corresponding phase is exactly $\Phi_d$. The coefficient changes from $d$ to $a$ for the actual equation are $O(h\log(1/h))$ by Section 7, and the initial mismatch is $o(1)$ in the normalized basis. Applying (5) at the center gives
+\[
+ \begin{split}
+ H(a/h)&=h^{-1/4}R_\lambda
+       [\sin(S(a)/h-\gamma_\lambda)+o(1)],\\
+ |H'(a/h)|&\le C m^{1/2}.
+ \end{split}
+\]
+Here $h^{-1/4}R_\lambda\asymp m^{-1/2}$. In the joint limit $h,\delta\to0$ the derivative term of (9) is therefore smaller on the scale of the sine amplitude by $O(m)$. Dividing by $a\ct$ gives
+\[
+ \frac{\A}{a\ct}=1+o(1)+
+ \frac{2\sqrt{2\pi}}{\ct} h^{-3/4}\ee^{-\pi\lambda/4}R_\lambda
+      \left[\sin(S(a)/h-\gamma_\lambda)+o(1)\right]. \tag{10}
+\]
+The two errors tend uniformly to zero, including along sequences very close to a sine zero.
+\page{12 \quad The smallest wavenumber}
+Fix $\delta>0$ small and regard the amplitude in (10) as a function of $\lambda=\delta/h$:
+\[
+ B_\delta(\lambda)=
+ \frac{2\sqrt{2\pi}}{\ct}\delta^{-3/4}\lambda^{3/4}
+     \ee^{-\pi\lambda/4}R_\lambda.
+\]
+For $\lambda\to\infty$ it is
+\[
+ \frac{2\sqrt{2\pi}}{\ct}\delta^{-3/4}\lambda^{1/2}
+     \ee^{-\pi\lambda/4}(1+O(1/\lambda)).
+\]
+The displayed leading function decreases for $\lambda>2/\pi$. For every fixed real $t$,
+\[
+ B_\delta(\La+t)\to\ee^{-\pi t/4}.
+\]
+Indeed $\La/L\to3/\pi$, and substitution gives the constant $2\sqrt6/\ct$ whose logarithm enters $\La$.
+
+\subt{Exclusion on one side and existence on the other}
+Fix $\eps>0$. For all sufficiently small $\delta$, (10) is positive for $\lambda\ge\La+\eps$. On $[\La-\eps,\La-\eps/2]$ the amplitude instead exceeds one by a fixed margin. The phase
+\[
+                 \varphi(\lambda)=S(a)\lambda/\delta-\gamma_\lambda
+\]
+has net increase tending to infinity there since $S(a)\to1/2$ and the phase correction is bounded. Continuity gives consecutive points with sine $+1,-1$, hence a zero between them. This argument only uses the extreme values of sine with controlled sign margins.
+
+The zero set for $\lambda>0$ is closed relative to the positive axis and has a positive finite supremum, so its maximum exists. It lies between $\La-\eps$ and $\La+\eps$. Thus the first assertion of Section 2 holds. The smallest positive azimuthal wavenumber is $2\delta/(3\La)$ to leading order, with the more precise additive $o(1)$ control on its inverse scaling. No spacing assumption about the other cancellations was used.
+
+\page{13 \quad Counting exact cancellations from below}
+Fix $\eps>0$. On
+\[
+                   \eps\le\lambda\le\La-\eps
+\]
+the amplitude exceeds one by a positive margin for small $\delta$. On compact $\lambda$ intervals bounded away from zero it diverges uniformly. Beyond a sufficiently large fixed $\lambda$, apply the decreasing leading function of Section 12 with relative error bounded as tightly as needed.
+
+Follow the phase continuously across this interval. At each successive first attainment of levels $\pi/2+j\pi$ between its two endpoint values the signs of (10) alternate. Each consecutive pair gives a distinct cancellation. No derivative control or monotonicity of the phase is required. Hence
+\[
+ N(Q)\ \ge\ \frac{S(a)}{\pi\delta}(\La-2\eps)-O(1).
+\]
+Since $S(a)=1/2+O(\delta L)$ and $\La=O(L)$, multiplication by $\delta$ and then $\eps\downarrow0$ prove
+\[
+             \liminf_{Q\downarrow1}\left(\delta N(Q)-\frac{\La}{2\pi}\right)\ge0.
+\]
+At exactly $Q=1$ take $\lambda=0$ in (10). The amplitude grows like $h^{-3/4}$ while the phase grows like $1/(2h)$ with constant offset, giving infinitely many cancellations accumulating at $h=0$.
+
+\subt{Why the upper count is a separate question}
+The approximation controls values. It does not control how often the exact projection might cross zero near each expected crossing, especially where a pair could merge. In addition, cancellations at larger wavenumber are included in $N(Q)$. An upper bound must account for them even when the generated wave becomes very small. The count on a compact rescaled interval alone would not answer the question.
+\page{14 \quad Finite sign certificate}
+For $Q=101/100$ we enclose the full half-line projection as follows. The final column gives a separate numerical check by solving the forced equation backward, with cutoff $ht=10$.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$1000h$ & Strict enclosure of $\A$ & Backward check\\ \midrule
+40 & $(9,12)$ & $10.589857$\\
+45 & $(-37,-34)$ & $-35.364939$\\
+60 & $(45,48)$ & $46.801449$\\
+90 & $(-25,-22)$ & $-23.672674$\\
+120 & $(6,9)$ & $7.207808$\\ \bottomrule
+\end{tabular}
+\end{center}
+Continuity gives at least one exact zero between each neighboring pair. No uniqueness in a bracket is inferred.
+
+\subt{Closing the semi-infinite interval}
+Take $T=\lceil3/h\rceil$. On $t\ge T$, $K\ge3$, $P$ is positive increasing and $f$ is positive decreasing. These follow by differentiating with respect to $K$ and using $b\le0.1$, $R\le1/900$. The quantity
+\[
+ E^2=H^2+H'^2/P
+\]
+is nonincreasing since its derivative is $-P'H'^2/P^2$. One integration by parts gives
+\[
+ \left|\int_T^\infty fH\dd t-\frac{f(T)H'(T)}{P(T)}\right|
+ \le E(T)\int_T^\infty\left(\frac{-f'}{\sqrt P}
+             +\frac{fP'}{P^{3/2}}\right)\dd t
+ \le\frac{3E(T) f(T)}{\sqrt{P(T)}} .
+\]
+The last bound uses monotonicity in the first term and integrates $P'/P^{3/2}$ exactly in the second. In particular the finite test does not assume an outgoing phase at its cutoff.
+
+\page{15 \quad Validating the finite time integration}
+The script \texttt{signs.py} uses real balls and Taylor steps of degree 80 for $H,H'$ and the local integral of $fH$. At base point $t_*$ the power coefficients are obtained by series arithmetic and
+\[
+ (j+1)(j+2)H_{j+2}=-\sum_{k=0}^j P_k H_{j-k}.
+\]
+Compute through degree 81 for $H$ to recover degree 80 for $H'$. Take step $d=1/32$ and disk radius $\rho=1/4$ for $t_*<2$, then $d=1/8$, $\rho=1$. Here $d$ denotes the step only.
+
+Set $w=\sqrt{t_*^2+c^2}$. The disk avoids $\pm\ii c$. Factoring $t^2+c^2$ shows $h(w-\rho)\le|K|\le h(w+\rho)$ throughout, for the analytic branch positive at the center. Put
+\[
+ r_*=\frac{c^2}{(w-\rho)^2},\qquad
+ M^2=(1+h(w+\rho))^2+6r_*+\tfrac{27}4r_*^2,\qquad
+ F=\frac{2+3r_*}{h(w-\rho)} .
+\]
+Then $|P|\le M^2$ and $|f|\le F$. Along each radius the system for $(H,H'/M)$ has matrix infinity norm at most $M$. Gronwall bounds the two components in modulus by
+\[
+ D=(|H(t_*)|+|H'(t_*)|/M)\ee^{M\rho}.
+\]
+The local integral starting at $t_*$ is bounded by $\rho F D$. Thus for value, derivative and local integral the truncation errors are bounded by
+\[
+                    (1,M,\rho F)D\frac{(d/\rho)^{81}}{1-d/\rho}
+\]
+componentwise, by Cauchy's estimate. Each step inflates the arithmetic balls by these errors. The checker evaluates every record and demands strict containment and alternating signs. It rejects 28 modified records or files. This certificate only concerns the finite table.
+
+\page{16 \quad Independent checks and context}
+For the backward check solve (1) from $ht=6$ and $10$ in separate trials. At the corresponding terminal time $T$ use $y(T)=f(T)/P(T)$ and $y'(T)=0$. In the code the evolved variable is $y-2/K$, so the source becomes $4a-2K$. The Wronskian identity
+\[
+ \int_0^T fH\dd t=-\frac{f(T)H'(T)}{P(T)}-2y'(0)
+\]
+explains why $-2y'(0)$ compares directly with the projection after applying the tail correction. Both cutoffs give consistent values in the certified intervals.
+
+The independent symbolic script checks the exact swing solutions, removed forcing and Gaussian transform equations. It compares both Gaussian moments with numerical ODE quadratures at four values of $\lambda$ and two positive damping parameters. It also encloses
+\[
+ \ct=6.71870002202324\ldots,\qquad
+ \frac2{\pi^2}\log\frac{2\sqrt6}{\ct}=-0.06400819297455\ldots .
+\]
+
+\subt{Sources}
+\begin{enumerate}
+\item G. R. Mamatsashvili and G. D. Chagelishvili, \emph{Transient growth and coupling of vortex and wave modes in self-gravitating gaseous discs}, \href{https://arxiv.org/abs/0708.3753v1}{arXiv:0708.3753v1}. Equations (12), (14)--(15) and Section 4.2, especially Figs.~7--8, give the model and the numerical evidence of destructive interference.
+\item G. Bodo et al., \emph{Spiral density wave generation by vortices in Keplerian flows}, \href{https://arxiv.org/abs/astro-ph/0503474v1}{arXiv:astro-ph/0503474v1}. Background on vortex excitation of waves in Keplerian flow.
+\item G. R. Mamatsashvili and W. K. M. Rice, \emph{Vortices in self-gravitating gaseous discs}, \href{https://arxiv.org/abs/0901.1617v1}{arXiv:0901.1617v1}. Related nonlinear dynamics.
+\end{enumerate}
+The exact count and centered limit on page one are our formulation. The finite test and lower bound show a proliferation of cancellations. We have not located a proof of the proposed total count or an upper estimate that controls all wavenumbers to this precision.
+\end{document}
